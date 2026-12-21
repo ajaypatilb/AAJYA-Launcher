@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>AAJYA TV — Movies & Web Series</title>
+  <style>
+    :root{--bg:#090909;--panel:#151515;--panel2:#202020;--red:#e32636;--muted:#a7a7a7;--white:#f7f7f7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#101010;border-bottom:1px solid #242424;position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:900;letter-spacing:1px}.logo{width:38px;height:38px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:white;font-size:20px}
+    nav{display:flex;gap:24px}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:#ff5360}.search{background:#222;border:1px solid #363636;color:white;padding:10px 13px;border-radius:22px;width:min(230px,35vw);outline:none}.search:focus{border-color:var(--red)}
+    .hero{min-height:420px;padding:75px 7%;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 45%,#5c1018 0%,#261014 27%,#0d0d0d 67%);position:relative;overflow:hidden}
+    .hero:after{content:"▶";position:absolute;right:12%;top:50%;transform:translateY(-50%);font-size:clamp(100px,22vw,260px);color:#ffffff0b;border:10px solid #ffffff0b;border-radius:50%;width:300px;height:300px;display:grid;place-items:center}
+    .hero-copy{max-width:570px;position:relative;z-index:1}.eyebrow{color:#ff6974;font-size:12px;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}.hero p{color:#c4c4c4;line-height:1.6;max-width:470px}.primary{background:var(--red);color:white;border:0;border-radius:7px;padding:13px 20px;font-weight:bold}.primary:hover{background:#bd1726}.secondary{background:#292929;color:white;border:1px solid #444;border-radius:7px;padding:12px 18px;margin-left:8px}
+    main{padding:28px 5% 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}.section-title{font-size:23px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#1c1c1c;border:1px solid #333;color:#ddd;padding:8px 13px;border-radius:20px;font-size:13px}.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid #252525;border-radius:10px;overflow:hidden;transition:transform .18s,border-color .18s;cursor:pointer}.card:hover{transform:translateY(-4px);border-color:#87313a}.poster{height:220px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2))}.poster:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff33;border-radius:50%;right:-45px;top:-45px;box-shadow:0 0 0 18px #ffffff0b,0 0 0 38px #ffffff08}.poster:after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,#000a)}.poster strong{position:relative;z-index:1;font-size:21px;text-shadow:0 2px 8px #000}.meta{padding:12px}.meta h3{margin:0 0 6px;font-size:15px}.meta small{color:var(--muted)}.tag{display:inline-block;color:#ff8790;border:1px solid #74323a;border-radius:4px;padding:3px 6px;font-size:10px;margin-top:8px}
+    .empty{color:var(--muted);padding:40px;text-align:center;display:none}.notice{margin-top:30px;padding:15px 17px;background:#171717;border-left:3px solid var(--red);color:#bdbdbd;font-size:13px;line-height:1.55}
+    footer{border-top:1px solid #252525;padding:25px 5%;color:#858585;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal{position:fixed;inset:0;background:#000c;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{width:min(560px,100%);background:#171717;border:1px solid #383838;border-radius:13px;overflow:hidden}.dialog-head{padding:22px;background:linear-gradient(120deg,#501018,#191919)}.dialog-head h2{margin:0 0 7px}.dialog-body{padding:20px;color:#ccc;line-height:1.6}.close{float:right;background:#ffffff20;border:0;color:white;border-radius:50%;width:30px;height:30px;font-size:18px}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:200px}}
+    @media(max-width:720px){nav{display:none}.topbar{padding:0 4%;height:64px}.hero{min-height:360px;padding:55px 6%}.hero:after{right:-100px;opacity:.6}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:190px}main{padding:25px 4% 45px}.toolbar{align-items:flex-start}}
+    @media(max-width:380px){.poster{height:160px}.brand{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">▶</span><span>AAJYA <span style="color:#ef3948">TV</span></span></div>
+    <nav><a href="#home">Home</a><a href="#catalog">Movies</a><a href="#catalog">Web Series</a></nav>
+    <input id="search" class="search" type="search" placeholder="Search titles..." aria-label="Search titles">
+  </header>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">AAJYA TV • ENTERTAINMENT</div>
+      <h1>Stories worth<br><span style="color:#f04452">staying in for.</span></h1>
+      <p>Discover movies and web series in one place. Browse the demo collection and add your own authorised titles and viewing links.</p>
+      <button class="primary" onclick="document.getElementById('catalog').scrollIntoView()">EXPLORE COLLECTION</button>
+      <button class="secondary" onclick="showInfo('About AAJYA TV','AAJYA TV is an independent entertainment catalogue website. This starter version contains demo listings only.')">ABOUT</button>
+    </div>
+  </section>
+  <main id="catalog">
+    <div class="toolbar">
+      <h2 class="section-title">Explore Collection</h2>
+      <div class="filters" aria-label="Content filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Movie">Movies</button>
+        <button class="filter" data-filter="Web Series">Web Series</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">No titles found. Try another search.</div>
+    <div class="notice"><strong style="color:#fff">Demo content:</strong> These sample titles are placeholders for layout testing. This website does not include pirated streams or copyrighted video files. Add only content you own or are authorised to distribute.</div>
+  </main>
+  <footer><span>© <span id="year"></span> AAJYA TV</span><span>Black & Red Edition • Independent project</span></footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+    <div class="dialog"><div class="dialog-head"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div class="eyebrow" id="modalType">AAJYA TV</div><h2 id="modalTitle">Title</h2><span id="modalMeta" style="color:#ddd;font-size:13px"></span></div><div class="dialog-body"><p id="modalDesc"></p><p style="font-size:12px;color:#999">Viewing links can be added by the site owner for authorised content.</p><button class="primary" onclick="showInfo('Coming soon','Connect an authorised video URL to enable playback for this title.')">PLAY (SETUP REQUIRED)</button></div></div>
+  </div>
+  <script>
+    const titles = [
+      {name:"Crimson Horizon",type:"Movie",year:"2025",genre:"Action",desc:"A fictional action adventure created as sample catalogue content.",c1:"#8f1725",c2:"#171018"},
+      {name:"The Last Signal",type:"Web Series",year:"2026",genre:"Mystery",desc:"A fictional mystery series used to demonstrate the AAJYA TV catalogue.",c1:"#173f54",c2:"#10121d"},
+      {name:"Midnight Run",type:"Movie",year:"2024",genre:"Thriller",desc:"A fictional thriller placeholder. Replace this information with authorised catalogue data.",c1:"#53306e",c2:"#13101d"},
+      {name:"City of Echoes",type:"Web Series",year:"2025",genre:"Drama",desc:"A fictional drama placeholder for your own content collection.",c1:"#79502b",c2:"#19120e"},
+      {name:"Beyond Orbit",type:"Movie",year:"2026",genre:"Sci-Fi",desc:"A fictional science-fiction title for testing the poster and detail layout.",c1:"#175c61",c2:"#0c1720"},
+      {name:"Red Line",type:"Web Series",year:"2024",genre:"Crime",desc:"A fictional crime series placeholder. Add your own synopsis and authorised link.",c1:"#8a2626",c2:"#1b1010"},
+      {name:"Silent Valley",type:"Movie",year:"2023",genre:"Adventure",desc:"A fictional adventure title in the sample collection.",c1:"#3c633c",c2:"#101a13"},
+      {name:"Parallel",type:"Web Series",year:"2026",genre:"Sci-Fi",desc:"A fictional series placeholder for demonstrating categories and search.",c1:"#343e80",c2:"#101322"},
+      {name:"Golden Hour",type:"Movie",year:"2025",genre:"Romance",desc:"A fictional romance title used only as demo content.",c1:"#9a542f",c2:"#23120e"},
+      {name:"Dark Code",type:"Web Series",year:"2025",genre:"Tech Thriller",desc:"A fictional tech thriller placeholder for your catalogue.",c1:"#343434",c2:"#090909"}
+    ];
+    let activeFilter="All";
+    const grid=document.getElementById("grid"), search=document.getElementById("search");
+    function render(){
+      const q=search.value.trim().toLowerCase();
+      const filtered=titles.filter(t=>(activeFilter==="All"||t.type===activeFilter)&&(`${t.name} ${t.genre} ${t.year}`).toLowerCase().includes(q));
+      grid.innerHTML=filtered.map((t)=>`<article class="card" tabindex="0" role="button" aria-label="Details for ${t.name}" data-name="${t.name}"><div class="poster" style="--c1:${t.c1};--c2:${t.c2}"><strong>${t.name}</strong></div><div class="meta"><h3>${t.name}</h3><small>${t.year} • ${t.genre}</small><br><span class="tag">${t.type}</span></div></article>`).join("");
+      document.getElementById("empty").style.display=filtered.length?"none":"block";
+      grid.querySelectorAll(".card").forEach(card=>{card.addEventListener("click",()=>openTitle(card.dataset.name));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTitle(card.dataset.name)}})});
+    }
+    function openTitle(name){const t=titles.find(x=>x.name===name);if(!t)return;document.getElementById("modalType").textContent=t.type.toUpperCase();document.getElementById("modalTitle").textContent=t.name;document.getElementById("modalMeta").textContent=`${t.year} • ${t.genre}`;document.getElementById("modalDesc").textContent=t.desc;document.getElementById("modal").classList.add("open")}
+    function showInfo(title,desc){document.getElementById("modalType").textContent="AAJYA TV";document.getElementById("modalTitle").textContent=title;document.getElementById("modalMeta").textContent="";document.getElementById("modalDesc").textContent=desc;document.getElementById("modal").classList.add("open")}
+    function closeModal(){document.getElementById("modal").classList.remove("open")}
+    search.addEventListener("input",render);
+    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));render()}));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+    document.getElementById("year").textContent=new Date().getFullYear();render();
+  </script>
+</body>
+</html>
